@@ -1,0 +1,874 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Classes</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Classes">
+<meta name="theme-color" content="#004f80">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap">
+<style>
+  :root {
+    --navy: rgb(0, 79, 128);
+    --dark-navy: rgb(18, 43, 71);
+    --ink: rgb(13, 79, 125);
+    --row-gray: rgb(240, 240, 240);
+    --page-gray: rgb(235, 235, 237);
+    --a: rgb(140, 199, 102);
+    --b: rgb(135, 201, 219);
+    --c: rgb(242, 191, 69);
+    --d: rgb(232, 135, 56);
+    --f: rgb(199, 69, 43);
+    --ng: rgb(5, 74, 112);
+  }
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #d9dde3;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    padding: 24px 16px;
+  }
+  .phone {
+    width: 390px;
+    max-width: 100%;
+    height: min(844px, calc(100vh - 48px));
+    background: var(--page-gray);
+    border-radius: 44px;
+    overflow: hidden;
+    box-shadow: 0 0 0 10px #111, 0 20px 50px rgba(0,0,0,.35);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+  .status {
+    height: 50px; background: #fff; display: flex; align-items: center;
+    justify-content: space-between; padding: 6px 32px 0; font-weight: 600; font-size: 17px;
+  }
+  /* Top section: sizes measured from the Focus screenshot (924px wide → 390px). */
+  .top { font-family: "Lato", -apple-system, sans-serif; }
+  .navbar {
+    background: var(--navy); color: #fff; height: 49px; display: flex;
+    align-items: center; justify-content: center; position: relative; font-size: 14.1px; font-weight: 700;
+  }
+  .navbar .menu { position: absolute; left: 15px; top: 17px; }
+  .scroll { flex: 1; min-height: 0; overflow-y: auto; }
+  .status, .navbar, .tabbar { flex: none; }
+  .profile {
+    background: var(--navy); color: #fff; display: flex; align-items: center;
+    height: 70px; padding: 0 0 0 38px;
+  }
+  .avatar {
+    width: 51px; height: 51px; border-radius: 50%; flex: none;
+    background: rgba(255,255,255,.85); overflow: hidden;
+  }
+  .avatar img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.06); }
+  .profile .name { flex: 1; text-align: center; font-size: 15.7px; line-height: 28px; letter-spacing: -0.1px; }
+  .pills {
+    background: #fff; display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 5px; padding: 6.3px 10.6px 10px 5.5px;
+  }
+  .pill {
+    height: 18.6px; line-height: 16px; text-align: center; border: 1.3px solid var(--dark-navy);
+    border-radius: 4px; color: var(--dark-navy); font-weight: 500; font-size: 11.8px; background: #fff;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 4px;
+  }
+  .pill.on { background: var(--dark-navy); color: #fff; }
+  .card {
+    margin: 8.5px 3px 0; background: #fff; border-radius: 5px 5px 0 0; overflow: hidden;
+    box-shadow: 0 0 3px rgba(0,0,0,.18);
+  }
+  .school-band {
+    background: var(--dark-navy); color: #fff; height: 38.5px; display: flex; align-items: center;
+    padding-left: 17px; font-size: 13.1px; font-weight: 700;
+  }
+  .info-band { background: var(--navy); height: 37px; display: flex; align-items: center; justify-content: center; }
+  .info-btn {
+    width: 119px; height: 25.8px; line-height: 25.8px; text-align: center; border-radius: 3px;
+    background: rgb(77, 190, 215); color: #fff; font-size: 14.3px; font-weight: 500;
+  }
+  /* "In Session" / "Next" rows under My Info. */
+  .session { display: flex; flex-direction: column; gap: 1px; background: #fff; }
+  .session-row {
+    display: flex; align-items: center; min-height: 31px; padding: 2.5px 4px;
+    background: var(--row-gray); color: var(--dark-navy);
+  }
+  .session-label { width: 76px; flex: none; font-size: 12.7px; font-weight: 700; font-style: italic; }
+  .session-detail { flex: 1; min-width: 0; font-size: 11.9px; line-height: 19px; }
+  .session-badge {
+    flex: none; margin-left: 6px; min-width: 20px; height: 26.2px; line-height: 26.2px; padding: 0 5.5px;
+    text-align: center; border-radius: 3px; background: var(--f); color: #fff; font-size: 14.2px; font-weight: 700;
+  }
+  .session-badge.present { background: rgb(46, 196, 82);
+  }
+  .session-time { flex: none; margin-left: 6px; font-size: 13.9px; font-weight: 700; }
+  .quarters { display: flex; align-items: center; gap: 5.6px; padding: 6px 0 0 11px; }
+  .q {
+    padding: 0; background: #fff; cursor: pointer; font-family: inherit;
+    width: 21.5px; height: 23.5px; border: 1.3px solid var(--dark-navy); border-radius: 4px;
+    display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 12px; color: var(--dark-navy);
+  }
+  .q.on { background: var(--ng); color: #fff; }
+  .range { margin-left: 9.5px; font-weight: 700; font-size: 10px; color: var(--dark-navy); }
+  .panel { padding-bottom: 8px; }
+  .hint { padding: 19px 16px 1px 28px; color: var(--ink); font-family: "Lato", sans-serif; font-style: italic; font-size: 12.9px; font-weight: 400; }
+  .rotation { padding: 0 16px 12px 2px; color: var(--ink); font-family: "Lato", sans-serif; font-size: 10.4px; line-height: 13px; font-weight: 700; }
+  /* Course table: sizes measured from the Focus screenshot. */
+  .thead, .row { display: flex; align-items: center; padding: 0 8px; color: var(--ink); font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; }
+  .thead { font-size: 13.3px; font-weight: 500; padding-top: 4px; padding-bottom: 4px; }
+  .pd { width: 34px; flex: none; }
+  .rot { width: 30px; flex: none; text-align: center; }
+  .course { flex: 1; padding-left: 23px; min-width: 0; }
+  .row { padding-top: 5px; padding-bottom: 5px; font-size: 14.7px; }
+  .row:nth-of-type(odd) { background: var(--row-gray); }
+  .row .title { font-weight: 700; font-size: 14px; text-transform: uppercase; line-height: 20.5px; }
+  .row .sub { font-size: 11.9px; line-height: 20.5px; white-space: nowrap; }
+  .row .teacher { font-style: italic; }
+  .row .course-status { font-size: 13.4px; line-height: 20.5px; font-weight: 700; color: rgb(219, 28, 28); }
+  .badge {
+    flex: none; margin-left: 8px; color: #fff; font-weight: 700; font-size: 12.7px;
+    height: 27px; line-height: 27px; padding: 0 5.7px; border-radius: 5px;
+    text-shadow: 0 1px 0 rgba(0,0,0,.25); white-space: nowrap;
+  }
+  /* Sections the top buttons switch between (same layout as the app). */
+  button.pill { font-family: inherit; cursor: pointer; display: block; width: 100%; }
+  .section { padding-top: 12px; font-family: -apple-system, "Helvetica Neue", Arial, sans-serif; }
+  .section[data-section="courses"] { padding-top: 0; }
+  .section[hidden] { display: none; }
+  .empty { margin: 4px 16px 12px; color: #8a8a8e; font-size: 15px; }
+  .list-row {
+    display: flex; align-items: center; gap: 12px; padding: 10px 16px; color: var(--ink);
+  }
+  .list-row:nth-child(odd) { background: var(--row-gray); }
+  .list-row .main { flex: 1; min-width: 0; }
+  .list-row .kicker { font-size: 11px; font-weight: 800; text-transform: uppercase; }
+  .list-row .what { font-size: 15px; font-weight: 600; color: #1c1c1e; }
+  .list-row .when { font-size: 12px; color: #8a8a8e; }
+  .list-row .when.late { color: var(--f); }
+  .list-row .right { text-align: right; font-size: 13px; color: #8a8a8e; white-space: nowrap; }
+  .list-row .right .badge { margin: 0 0 3px auto; height: 22px; line-height: 22px; font-size: 12px; display: inline-block; }
+  .circle { width: 22px; height: 22px; border: 2px solid var(--ink); border-radius: 50%; flex: none; }
+  .report-top { display: flex; align-items: center; gap: 20px; padding: 0 16px 16px; color: var(--ink); }
+  .ring { width: 104px; height: 104px; flex: none; position: relative; }
+  .ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+  .ring .label { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .ring .gpa { font-size: 26px; font-weight: 700; }
+  .ring .cap { font-size: 12px; color: #8a8a8e; }
+  .stat { font-size: 15px; color: #8a8a8e; line-height: 1.7; }
+  .stat b { font-size: 19px; color: var(--ink); margin-right: 4px; }
+  .bars { padding: 0 16px 12px; }
+  .bars h3 { margin: 0 0 8px; font-size: 17px; color: var(--ink); }
+  .bar-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; font-size: 12px; color: var(--ink); }
+  .bar-row .bar-name { width: 112px; flex: none; text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .bar-row .track { flex: 1; height: 22px; }
+  .bar-row .fill { height: 100%; border-radius: 4px; }
+  .bar-row .bar-letter { width: 14px; font-weight: 700; }
+  .att-row { display: flex; gap: 4px; padding: 10px 16px; color: var(--ink); font-size: 14px; font-weight: 600; }
+  .att-row:nth-child(even) { background: var(--row-gray); }
+  .att-row.head { font-size: 16px; font-weight: 700; }
+  .att-row .a-pd { width: 32px; flex: none; }
+  .att-row .a-name { flex: 1; min-width: 0; text-transform: uppercase; }
+  .att-row .a-num { width: 42px; flex: none; text-align: center; }
+  .tabbar {
+    background: #fff; border-top: 1px solid #ddd; display: flex; justify-content: center;
+    align-items: flex-start; height: 42.6px;
+  }
+  .tabbar .i-home { width: 24px; height: 23px; }
+  .tabbar .i-news { width: 23px; height: 20px; }
+  .tabbar .i-link { width: 15.4px; height: 15.2px; }
+  .tabbar .i-notes { width: 21.1px; height: 22.4px; }
+
+  /* Buttons, screens, menu and sheets (same behavior as the app). */
+  button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+  .navbar .menu-btn { position: absolute; left: 8px; top: 9px; width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; }
+  .navbar .add-btn { position: absolute; right: 10px; top: 9px; width: 30px; height: 30px; font-size: 26px; font-weight: 300; line-height: 28px; }
+  .navbar [hidden] { display: none; }
+  .info-btn { cursor: pointer; }
+  .screen[hidden] { display: none; }
+  .tab { width: 80.7px; height: 41.2px; display: flex; align-items: center; justify-content: center; color: rgb(125, 125, 125); }
+  .tab.on { color: rgb(15, 82, 136); }
+  .day-head {
+    position: sticky; top: 0; padding: 8px 16px; color: #fff; font-size: 13px; font-weight: 700;
+    text-transform: uppercase; background: var(--dark-navy); font-family: -apple-system, sans-serif;
+  }
+  .day-head.late { background: var(--f); }
+  .notes-screen { display: block; width: 100%; height: 100%; border: 0; padding: 16px; resize: none; outline: none;
+    color: var(--ink); background: #fff; font: 16px/1.4 -apple-system, "Helvetica Neue", sans-serif; }
+  .planner-screen, .classes-screen { background: #fff; min-height: 100%; font-family: -apple-system, "Helvetica Neue", sans-serif; }
+  .class-row { display: flex; align-items: center; gap: 12px; padding: 10px 16px; color: var(--ink); cursor: default; }
+  .class-row:nth-child(odd) { background: var(--row-gray); }
+  .class-row .c-pd { width: 32px; flex: none; font-size: 18px; }
+  .class-row .c-main { flex: 1; min-width: 0; }
+  .class-row .c-name { font-size: 15px; font-weight: 800; text-transform: uppercase; }
+  .class-row .c-teacher { font-size: 14px; font-style: italic; }
+  .class-row .badge { height: 22px; line-height: 22px; font-size: 12px; }
+  .class-row .chev { color: #c7c7cc; font-size: 20px; }
+  .menu {
+    position: absolute; top: 96px; left: 10px; z-index: 20; width: 230px; background: rgba(250,250,250,.98);
+    border-radius: 13px; box-shadow: 0 10px 40px rgba(0,0,0,.25); overflow: hidden; font-family: -apple-system, sans-serif;
+  }
+  .menu[hidden] { display: none; }
+  .menu button { display: flex; justify-content: space-between; align-items: center; width: 100%; padding: 12px 16px; font-size: 17px; color: #1c1c1e; }
+  .menu button + button { border-top: 0.5px solid rgba(60,60,67,.3); }
+  .backdrop { position: absolute; inset: 0; z-index: 30; background: rgba(0,0,0,.3); display: flex; align-items: flex-end; }
+  .backdrop[hidden] { display: none; }
+  .menu-catcher { position: absolute; inset: 0; z-index: 19; }
+  .menu-catcher[hidden] { display: none; }
+  .sheet {
+    width: 100%; height: calc(100% - 56px); background: #f2f2f7; border-radius: 12px 12px 0 0;
+    display: flex; flex-direction: column; font-family: -apple-system, sans-serif; animation: up .25s ease-out;
+  }
+  @keyframes up { from { transform: translateY(100%); } to { transform: none; } }
+  .sheet-head { display: flex; align-items: center; justify-content: space-between; height: 54px; padding: 0 16px; flex: none; }
+  .sheet-head .s-title { font-size: 17px; font-weight: 600; }
+  .sheet-head button { color: var(--navy); font-size: 17px; min-width: 60px; }
+  .sheet-head .s-right { font-weight: 600; text-align: right; }
+  .sheet-head button:disabled { color: #c7c7cc; cursor: default; }
+  .sheet-body { flex: 1; overflow-y: auto; padding-bottom: 30px; }
+  .group-label { margin: 18px 32px 6px; font-size: 13px; color: #6d6d72; text-transform: uppercase; }
+  .group-foot { margin: 6px 32px 0; font-size: 13px; color: #6d6d72; }
+  .group { margin: 0 16px; background: #fff; border-radius: 10px; overflow: hidden; }
+  .field { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 6px 16px; font-size: 17px; }
+  .field + .field { border-top: 0.5px solid rgba(60,60,67,.29); }
+  .field label { flex: none; color: #1c1c1e; }
+  .field input, .field select { flex: 1; min-width: 0; border: 0; outline: 0; font: inherit; background: transparent; color: #1c1c1e; }
+  .field input.right, .field select { text-align: right; text-align-last: right; color: #6d6d72; }
+  .field input::placeholder { color: #c4c4c7; }
+  .stepper { margin-left: auto; display: flex; align-items: center; gap: 12px; }
+  .stepper output { min-width: 34px; text-align: right; color: #6d6d72; }
+  .stepper .pair { display: flex; background: #eeeef0; border-radius: 8px; overflow: hidden; }
+  .stepper .pair button { width: 46px; height: 30px; font-size: 20px; color: #1c1c1e; }
+  .stepper .pair button + button { border-left: 1px solid #d1d1d6; }
+  .photo-box { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 18px 0; }
+  .photo-box .avatar { width: 110px; height: 110px; background: var(--navy); }
+  .photo-box label { color: var(--navy); font-size: 17px; cursor: pointer; }
+  /* Hidden Edit button (shows after tapping News) and edit mode. */
+  .edit-btn {
+    margin-left: 8px; width: 18px; height: 18px; border-radius: 4px; background: rgb(13, 51, 133);
+  }
+  .edit-btn.on { box-shadow: inset 0 0 0 2px rgb(13, 51, 133), inset 0 0 0 3.5px #fff; }
+  .day-btn { margin-left: 4px; background: rgb(120, 178, 240); }
+  .edit-btn[hidden] { display: none; }
+  .badge.editing { display: flex; align-items: center; gap: 1px; box-shadow: 0 0 0 1.5px #fff inset; }
+  .badge.editing input {
+    width: 34px; border: 0; outline: 0; background: transparent; color: #fff; text-align: right;
+    font: inherit; padding: 0; -moz-appearance: textfield;
+  }
+  .badge.editing input::placeholder { color: rgba(255,255,255,.8); }
+  .count-in {
+    width: 24px; height: 18px; border: 1px solid rgba(13,79,125,.4); border-radius: 3px; background: #fff;
+    text-align: center; font: inherit; color: inherit; padding: 0; -moz-appearance: textfield;
+  }
+  input::-webkit-outer-spin-button, input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  /* On a phone the page is the app: full screen, the real status bar instead of a drawn one. */
+  @media (max-width: 600px) {
+    body { padding: 0; background: var(--page-gray); }
+    .phone { width: 100%; height: 100vh; height: 100dvh; border-radius: 0; box-shadow: none; padding-top: env(safe-area-inset-top); }
+    .status { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="status"><span>1:42</span><span>●●● 5G ▮</span></div>
+  <div class="navbar top">
+    <button class="menu-btn" id="menu-btn" aria-label="Menu">
+      <svg width="14" height="13" viewBox="0 0 14 13"><g stroke="#fff" stroke-width="2.1"><line x1="0" y1="1.5" x2="14" y2="1.5"/><line x1="0" y1="6.5" x2="14" y2="6.5"/><line x1="0" y1="11.5" x2="14" y2="11.5"/></g></svg>
+    </button>
+    <span id="nav-title">Overview</span>
+    <button class="add-btn" id="add-btn" aria-label="Add Class" hidden>+</button>
+  </div>
+
+  <div class="menu-catcher" id="menu-catcher" hidden></div>
+  <div class="menu" id="menu" hidden>
+    <button data-action="profile">Edit Profile <span>👤</span></button>
+    <button data-action="add-class">Add Class <span>＋</span></button>
+  </div>
+
+  <div class="scroll screen" data-screen="home">
+    <div class="top">
+      <button class="profile" id="profile-header" style="width:100%; text-align:left">
+        <div class="avatar"><img class="avatar-img" src="" alt="Profile photo"></div>
+        <div class="name" id="profile-name"></div>
+      </button>
+
+      <div class="pills">
+        <button class="pill on" data-section="courses">Courses</button>
+        <button class="pill" data-section="planner">Planner</button>
+        <button class="pill" data-section="news">News</button>
+        <button class="pill" data-section="reports">Reports</button>
+        <button class="pill" data-section="tests">Test History</button>
+        <button class="pill" data-section="attendance">Attendance</button>
+      </div>
+    </div>
+
+    <div class="card panel">
+      <div class="school-band top" id="school-band"></div>
+      <div class="info-band top"><button class="info-btn" id="info-btn">My Info</button></div>
+      <div class="session top" id="session"></div>
+      <div class="quarters top">
+        <button class="q" data-q="1" aria-label="Quarter 1">Q1</button><button class="q on" data-q="2" aria-label="Quarter 2">Q2</button><button class="q" data-q="3" aria-label="Quarter 3">Q3</button><button class="q" data-q="4" aria-label="Quarter 4">Q4</button>
+        <div class="range" id="range">10/13-12/18</div>
+        <button class="edit-btn" id="edit-btn" aria-label="Edit grades" hidden></button>
+        <button class="edit-btn day-btn" id="day-btn" aria-label="Switch to Day B" hidden></button>
+      </div>
+      <div class="section" data-section="courses">
+        <div class="hint">Tap on a course for more details</div>
+        <div class="rotation" id="rotation"></div>
+
+        <div class="thead"><div class="pd">Pd</div><div class="rot">Rot</div><div class="course">Course</div><div>Grade</div></div>
+
+        <div id="rows"></div>
+      </div>
+      <div class="section" data-section="planner" hidden></div>
+      <div class="section" data-section="news" hidden><p class="empty">No news right now.</p></div>
+      <div class="section" data-section="reports" hidden></div>
+      <div class="section" data-section="tests" hidden></div>
+      <div class="section" data-section="attendance" hidden></div>
+    </div>
+  </div>
+
+  <div class="scroll screen" data-screen="planner" hidden><div class="planner-screen" id="planner-screen"></div></div>
+  <div class="scroll screen" data-screen="classes" hidden><div class="classes-screen" id="classes-screen"></div></div>
+  <div class="scroll screen" data-screen="notes" hidden><textarea class="notes-screen" id="notes" placeholder="Write notes, homework or reminders here." aria-label="Notes"></textarea></div>
+
+  <div class="tabbar">
+    <button class="tab on" data-tab="home" aria-label="Home">
+      <!-- House: separate roof with chimney, body with a door. -->
+      <svg class="i-home" viewBox="0 0 100 95">
+        <rect x="15" y="4" width="13" height="22" fill="currentColor"/>
+        <polyline points="4,46 50,9 96,46" fill="none" stroke="currentColor" stroke-width="11"/>
+        <path d="M20 53 50 28 80 53V95H59V68H41V95H20Z" fill="currentColor"/>
+      </svg>
+    </button>
+    <button class="tab" data-tab="planner" aria-label="Planner">
+      <!-- Newspaper: headline, photo box, text lines and a folded page on the right. -->
+      <svg class="i-news" viewBox="0 0 95 83">
+        <rect x="76" y="5" width="19" height="78" rx="4" fill="currentColor" opacity=".7"/>
+        <rect x="0" y="0" width="86" height="83" rx="6" fill="currentColor"/>
+        <rect x="11" y="10" width="64" height="17" fill="none" stroke="#fff" stroke-width="4"/>
+        <rect x="9" y="35" width="29" height="38" fill="#fff"/>
+        <rect x="46" y="36" width="31" height="5" fill="#fff"/>
+        <rect x="46" y="47" width="31" height="5" fill="#fff"/>
+        <rect x="46" y="58" width="31" height="5" fill="#fff"/>
+        <rect x="46" y="69" width="31" height="5" fill="#fff"/>
+      </svg>
+    </button>
+    <button class="tab" data-tab="classes" aria-label="My Classes">
+      <!-- Chain link, bottom-left to top-right. -->
+      <svg class="i-link" viewBox="0 0 64 63">
+        <g transform="rotate(-45 32 31.5)" fill="none" stroke="currentColor" stroke-width="9">
+          <rect x="3" y="18.5" width="34" height="26" rx="13"/>
+          <rect x="27" y="18.5" width="34" height="26" rx="13"/>
+        </g>
+      </svg>
+    </button>
+    <button class="tab" data-tab="notes" aria-label="Notes">
+      <!-- Two pages with text lines and a pencil across the bottom right. -->
+      <svg class="i-notes" viewBox="0 0 94 100">
+        <rect x="0" y="9" width="64" height="91" rx="7" fill="currentColor"/>
+        <rect x="9" y="0" width="64" height="88" rx="7" fill="currentColor" stroke="#fff" stroke-width="4"/>
+        <g fill="#fff"><rect x="21" y="16" width="38" height="6" rx="3"/><rect x="21" y="30" width="38" height="6" rx="3"/><rect x="21" y="44" width="38" height="6" rx="3"/><rect x="21" y="58" width="38" height="6" rx="3"/></g>
+        <g transform="translate(70 70) rotate(-45)">
+          <path d="M-14 -8H26V8H-14L-26 0Z" fill="#fff" stroke="#fff" stroke-width="13" stroke-linejoin="round"/>
+          <path d="M-14 -8H26V8H-14L-26 0Z" fill="#fff" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M17 -8V8M-14 -8V8" stroke="currentColor" stroke-width="4"/>
+        </g>
+      </svg>
+    </button>
+  </div>
+
+  <div class="backdrop" id="backdrop" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+      <div class="sheet-head">
+        <button class="s-left" id="sheet-left"></button>
+        <div class="s-title" id="sheet-title"></div>
+        <button class="s-right" id="sheet-right"></button>
+      </div>
+      <div class="sheet-body" id="sheet-body"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ---- Data: empty here on purpose. The owner's link fills it in once (#d=...), then it lives on the phone. ----
+  const profile = {
+    name: "", id: "", school: "", photo: "",
+    today: "Today is Day A on the rotation.", lunchA: "A", lunchB: "A",
+    inSession: "", badge: "", next: "", nextTime: "",
+    inSessionB: "", badgeB: "", nextB: "", nextTimeB: "",
+  };
+  const courses = [];
+  // Assignments: [period, title, "M/D" due, possible, earned or null, quarter (Q2 if left out)].
+  const assignments = [];
+
+  // ---- Helpers ----
+  const YEAR = 2026, TODAY = new Date(YEAR, 9, 29);
+  // The quarter picked with the Q1-Q4 boxes, and each quarter's dates.
+  let quarter = 2;
+  const RANGES = { 1: "8/10-10/9", 2: "10/13-12/18", 3: "1/5-3/12", 4: "3/23-6/3" };
+  const qOf = a => a[5] ?? 2;
+  const inQ = a => qOf(a) === quarter;
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  const two = n => String(n).padStart(2, "0");
+  const colors = { A: "var(--a)", B: "var(--b)", C: "var(--c)", D: "var(--d)", F: "var(--f)" };
+  const points = { A: 4, B: 3, C: 2, D: 1, F: 0 };
+  const letterFor = pct => pct >= 90 ? "A" : pct >= 80 ? "B" : pct >= 70 ? "C" : pct >= 60 ? "D" : "F";
+  const toDate = md => { const [m, d] = md.split("/").map(Number); return new Date(YEAR, m - 1, d); };
+  const fmt = (md, opts) => toDate(md).toLocaleDateString("en-US", opts);
+  const courseOf = pd => courses.find(c => c.pd === pd);
+  const teacherLine = c => [c.teacher, c.room].filter(Boolean).join(" - ");
+  const sorted = () => [...courses].sort((a, b) => a.pd - b.pd || a.name.localeCompare(b.name));
+  const section = name => document.querySelector(`.section[data-section="${name}"]`);
+
+  /** A grade typed in edit mode, else points earned ÷ possible across graded work, or null for NG. */
+  function grade(c) {
+    const o = c.overrides?.[quarter];
+    if (o != null) return { pct: o, letter: letterFor(o) };
+    const graded = assignments.filter(a => a[0] === c.pd && a[4] != null && inQ(a));
+    if (!graded.length) return null;
+    const pct = graded.reduce((s, a) => s + a[4], 0) / graded.reduce((s, a) => s + a[3], 0) * 100;
+    return { pct, letter: letterFor(pct) };
+  }
+  const badge = (g, extra = "") =>
+    `<div class="badge ${extra}" style="background:${g ? colors[g.letter] : "var(--ng)"}">${g ? Math.round(g.pct) + "% " + g.letter : "NG"}</div>`;
+
+  // ---- Home screen pieces ----
+  function renderHeader() {
+    $("profile-name").innerHTML = esc(profile.name || "Tap to add your name") +
+      (profile.id ? `<br>(${esc(profile.id)})` : "");
+    $("school-band").textContent = profile.school.toUpperCase();
+    $("school-band").hidden = !profile.school;
+    // In Session / Next follow today's message (the light blue button flips it).
+    const b = /day b/i.test(profile.today);
+    const now = b
+      ? { inSession: profile.inSessionB, badge: profile.badgeB, next: profile.nextB, nextTime: profile.nextTimeB }
+      : { inSession: profile.inSession, badge: profile.badge, next: profile.next, nextTime: profile.nextTime };
+    const rows = [];
+    if (now.inSession) rows.push(`
+      <div class="session-row">
+        <div class="session-label">In Session</div>
+        <div class="session-detail">${esc(now.inSession)}</div>
+        ${now.badge ? `<div class="session-badge${now.badge.toUpperCase() === "P" ? " present" : ""}">${esc(now.badge)}</div>` : ""}
+      </div>`);
+    if (now.next) rows.push(`
+      <div class="session-row">
+        <div class="session-label">Next</div>
+        <div class="session-detail">${esc(now.next)}</div>
+        <div class="session-time">${esc(now.nextTime)}</div>
+      </div>`);
+    $("session").innerHTML = rows.join("");
+    $("rotation").innerHTML = `
+      <div>${esc(profile.today)}</div>
+      <div>Rotation Day A: ${esc(profile.lunchA)} Lunch</div>
+      <div>Rotation Day B: ${esc(profile.lunchB)} Lunch</div>`;
+  }
+
+  let editing = false;
+  // "A" or "B" from today's message; a class's red status shows only on its own day.
+  const todayDay = () => /day b/i.test(profile.today) ? "B" : "A";
+  function renderCourses() {
+    $("rows").innerHTML = sorted().map(c => {
+      const i = courses.indexOf(c), g = grade(c);
+      const count = (key, label) =>
+        `<input class="count-in" type="number" min="0" inputmode="numeric" data-i="${i}" data-key="${key}" value="${c[key]}" aria-label="${label} for ${esc(c.name)}">`;
+      return `
+      <div class="row">
+        <div class="pd">${c.pd ? two(c.pd) : "—"}</div>
+        <div class="rot">${esc(c.rot)}</div>
+        <div class="course">
+          <div class="title">${esc(c.name)}</div>
+          ${c.status && quarter <= 2 && (!c.rot || c.rot === todayDay()) ? `<div class="course-status">${esc(c.status)}</div>` : ""}
+          ${teacherLine(c) ? `<div class="sub teacher">${esc(teacherLine(c))}</div>` : ""}
+          ${editing
+            ? `<div class="sub">Ex: ${count("ex", "Excused absences")} | Unx: ${count("unx", "Unexcused absences")} | Tardy: ${count("tardy", "Tardies")}</div>`
+            : `<div class="sub">Ex: ${c.ex} | Unx: ${c.unx} | Tardy: ${c.tardy}</div>`}
+        </div>
+        ${editing
+          ? `<label class="badge editing" style="background:${g ? colors[g.letter] : "var(--ng)"}">
+               <input type="number" min="0" max="100" step="0.1" inputmode="decimal" placeholder="NG" data-i="${i}" data-key="override"
+                      value="${g ? +g.pct.toFixed(1) : ""}" aria-label="Grade percent for ${esc(c.name)}">%
+             </label>`
+          : badge(g)}
+      </div>`;
+    }).join("");
+  }
+
+  // Edit mode: typing a grade saves it as an override (clear it to go back to the
+  // assignment grade); Ex / Unx / Tardy save as typed.
+  $("rows").addEventListener("change", e => {
+    const input = e.target.closest("input[data-key]");
+    if (!input) return;
+    const c = courses[Number(input.dataset.i)], key = input.dataset.key;
+    if (key === "override") {
+      c.overrides = { ...c.overrides, [quarter]: input.value === "" ? null : Math.min(100, Math.max(0, Number(input.value))) };
+    } else {
+      c[key] = Math.max(0, Math.round(Number(input.value) || 0));
+    }
+    renderAll();
+  });
+  // The hidden Edit button shows only on News, and stays as "Done" while editing.
+  function showEditButton() {
+    const onNews = document.querySelector(".pill.on")?.dataset.section === "news";
+    $("edit-btn").hidden = !(onNews || editing);
+    $("day-btn").hidden = !onNews;
+  }
+  // Light blue button: flips today's message between Day A and Day B.
+  $("day-btn").addEventListener("click", () => {
+    const t = profile.today;
+    profile.today = /day a/i.test(t) ? t.replace(/day a/gi, "Day B")
+      : /day b/i.test(t) ? t.replace(/day b/gi, "Day A")
+      : "Today is Day A on the rotation.";
+    $("day-btn").setAttribute("aria-label", `Switch to Day ${/day a/i.test(profile.today) ? "B" : "A"}`);
+    renderHeader();
+    renderCourses();
+  });
+  $("edit-btn").addEventListener("click", () => {
+    editing = !editing;
+    $("edit-btn").classList.toggle("on", editing);
+    $("edit-btn").setAttribute("aria-label", editing ? "Done editing" : "Edit grades");
+    if (editing) document.querySelector('.pill[data-section="courses"]').click();
+    renderCourses();
+    showEditButton();
+  });
+
+  // Unfinished work: just the picked quarter on Home, every quarter on the Planner tab.
+  const openWork = (all = false) => assignments.filter(a => a[4] == null && (all || inQ(a))).sort((a, b) => toDate(a[2]) - toDate(b[2]));
+  const plannerRow = ([pd, title, due, possible], showDate) => `
+    <div class="list-row">
+      <div class="circle"></div>
+      <div class="main">
+        <div class="kicker">${esc(courseOf(pd).name)}</div>
+        <div class="what">${esc(title)}</div>
+        <div class="when${toDate(due) < TODAY ? " late" : ""}">${showDate ? fmt(due, { weekday: "short", month: "short", day: "numeric" }) : "11:59 PM"}</div>
+      </div>
+      <div class="right">${possible} pts</div>
+    </div>`;
+
+  function renderSections() {
+    const none = what => `<p class="empty">${what} for Q${quarter}.</p>`;
+    section("planner").innerHTML = openWork().map(a => plannerRow(a, true)).join("") || none("Nothing left to do");
+
+    section("tests").innerHTML = assignments.filter(a => a[4] != null && inQ(a))
+      .sort((a, b) => toDate(b[2]) - toDate(a[2]))
+      .map(([pd, title, due, possible, earned]) => {
+        const pct = earned / possible * 100;
+        return `
+        <div class="list-row">
+          <div class="main">
+            <div class="kicker">${esc(courseOf(pd).name)}</div>
+            <div class="what">${esc(title)}</div>
+            <div class="when">${fmt(due, { month: "short", day: "numeric" })}</div>
+          </div>
+          <div class="right">${badge({ pct, letter: letterFor(pct) })}<div>${earned}/${possible}</div></div>
+        </div>`;
+      }).join("") || none("No graded work");
+
+    const graded = sorted().map(c => ({ c, g: grade(c) })).filter(x => x.g);
+    const credits = graded.reduce((s, x) => s + x.c.credits, 0);
+    const gpa = credits ? graded.reduce((s, x) => s + points[x.g.letter] * x.c.credits, 0) / credits : null;
+    const ring = 2 * Math.PI * 45;
+    section("reports").innerHTML = `
+      <div class="report-top">
+        <div class="ring">
+          <svg viewBox="0 0 100 100">
+            <circle cx="50" cy="50" r="45" fill="none" stroke="rgba(0,79,128,.18)" stroke-width="10"/>
+            <circle cx="50" cy="50" r="45" fill="none" stroke="var(--navy)" stroke-width="10" stroke-linecap="round"
+                    stroke-dasharray="${ring * (gpa ?? 0) / 4} ${ring}"/>
+          </svg>
+          <div class="label"><div class="gpa">${gpa == null ? "—" : gpa.toFixed(2)}</div><div class="cap">Q${quarter} GPA</div></div>
+        </div>
+        <div class="stat">
+          <div><b>${courses.length}</b>${courses.length === 1 ? "class" : "classes"}</div>
+          <div><b>${courses.reduce((s, c) => s + c.credits, 0)}</b>credits</div>
+          <div><b>${openWork().length}</b>assignments to do</div>
+        </div>
+      </div>
+      <div class="bars">
+        <h3>Grades</h3>
+        ${graded.map(({ c, g }) => `
+          <div class="bar-row">
+            <div class="bar-name">${esc(c.name)}</div>
+            <div class="track"><div class="fill" style="width:${g.pct}%; background:${colors[g.letter]}"></div></div>
+            <div class="bar-letter">${g.letter}</div>
+          </div>`).join("")}
+      </div>`;
+
+    const attRow = (pd, name, ex, unx, tardy, head) => `
+      <div class="att-row${head ? " head" : ""}">
+        <div class="a-pd">${pd}</div><div class="a-name">${esc(name)}</div>
+        <div class="a-num">${ex}</div><div class="a-num">${unx}</div><div class="a-num">${tardy}</div>
+      </div>`;
+    const total = k => courses.reduce((s, c) => s + c[k], 0);
+    section("attendance").innerHTML =
+      attRow("Pd", "Course", "Ex", "Unx", "Tardy", true) +
+      sorted().map(c => attRow(c.pd ? two(c.pd) : "—", c.name, c.ex, c.unx, c.tardy, false)).join("") +
+      attRow("", "Total", total("ex"), total("unx"), total("tardy"), true);
+  }
+
+  // ---- Planner tab: unfinished work grouped by day ----
+  function renderPlannerScreen() {
+    const groups = new Map();
+    for (const a of openWork(true)) {
+      const d = toDate(a[2]);
+      const key = d < TODAY ? "Overdue"
+        : d.getTime() === TODAY.getTime() ? "Today"
+        : d.getTime() === TODAY.getTime() + 864e5 ? "Tomorrow"
+        : d.toLocaleDateString("en-US", { weekday: "long", month: "short", day: "numeric" });
+      if (!groups.has(key)) groups.set(key, []);
+      groups.get(key).push(a);
+    }
+    $("planner-screen").innerHTML = [...groups].map(([title, items]) => `
+      <div class="day-head${title === "Overdue" ? " late" : ""}">${esc(title)}</div>
+      <div>${items.map(a => plannerRow(a, title === "Overdue")).join("")}</div>`).join("");
+  }
+
+  // ---- My Classes tab ----
+  function renderClasses() {
+    $("classes-screen").innerHTML = sorted().map(c => `
+      <div class="class-row">
+        <div class="c-pd">${c.pd ? two(c.pd) : "—"}</div>
+        <div class="c-main">
+          <div class="c-name">${esc(c.name)}</div>
+          ${teacherLine(c) ? `<div class="c-teacher">${esc(teacherLine(c))}</div>` : ""}
+        </div>
+        ${badge(grade(c))}
+        <div class="chev">›</div>
+      </div>`).join("");
+  }
+
+  // ---- Q1-Q4 boxes: pick the quarter for grades, dates and the sections ----
+  document.querySelectorAll(".q").forEach(box => box.addEventListener("click", () => {
+    quarter = Number(box.dataset.q);
+    renderAll();
+  }));
+
+  function renderAll() {
+    document.querySelectorAll(".q").forEach(b => b.classList.toggle("on", Number(b.dataset.q) === quarter));
+    $("range").textContent = RANGES[quarter];
+    renderHeader(); renderCourses(); renderSections(); renderPlannerScreen(); renderClasses();
+  }
+
+  // ---- Top buttons: switch the section under the quarter row ----
+  document.querySelectorAll(".pill").forEach(pill => pill.addEventListener("click", () => {
+    document.querySelectorAll(".pill").forEach(p => p.classList.toggle("on", p === pill));
+    document.querySelectorAll(".section").forEach(s => { s.hidden = s.dataset.section !== pill.dataset.section; });
+    showEditButton();
+  }));
+
+  // ---- Bottom bar: Home, Planner, My Classes ----
+  const titles = { home: "Overview", planner: "Planner", classes: "My Classes", notes: "Notes" };
+  function showTab(tab) {
+    document.querySelectorAll(".tab").forEach(t => t.classList.toggle("on", t.dataset.tab === tab));
+    document.querySelectorAll(".screen").forEach(s => { s.hidden = s.dataset.screen !== tab; });
+    $("nav-title").textContent = titles[tab];
+    $("menu-btn").hidden = tab !== "home";
+    $("add-btn").hidden = tab !== "classes";
+    closeMenu();
+  }
+  document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () => showTab(t.dataset.tab)));
+
+  // ---- ☰ menu ----
+  const closeMenu = () => { $("menu").hidden = true; $("menu-catcher").hidden = true; };
+  $("menu-btn").addEventListener("click", () => {
+    const open = $("menu").hidden;
+    $("menu").hidden = !open; $("menu-catcher").hidden = !open;
+  });
+  $("menu-catcher").addEventListener("click", closeMenu);
+  $("menu").addEventListener("click", e => {
+    const action = e.target.closest("button")?.dataset.action;
+    closeMenu();
+    if (action === "profile") openProfile();
+    if (action === "add-class") openAddClass();
+  });
+
+  // ---- Sheets ----
+  function openSheet({ title, left, right, body, onRight, rightEnabled }) {
+    $("sheet-title").textContent = title;
+    $("sheet-left").textContent = left || "";
+    $("sheet-left").style.visibility = left ? "visible" : "hidden";
+    $("sheet-right").textContent = right;
+    $("sheet-body").innerHTML = body;
+    $("sheet-right").onclick = () => { onRight?.(); closeSheet(); };
+    $("sheet-left").onclick = closeSheet;
+    $("sheet-right").disabled = rightEnabled ? !rightEnabled() : false;
+    $("backdrop").hidden = false;
+  }
+  const closeSheet = () => { $("backdrop").hidden = true; };
+  $("backdrop").addEventListener("click", e => { if (e.target === $("backdrop")) closeSheet(); });
+  const field = (label, key, placeholder, value, right = false) => `
+    <div class="field">
+      ${label ? `<label for="f-${key}">${esc(label)}</label>` : ""}
+      <input id="f-${key}" data-key="${key}" class="${right ? "right" : ""}" placeholder="${esc(placeholder)}" value="${esc(value)}">
+    </div>`;
+  const stepper = (label, key, value, step = 1) => `
+    <div class="field">
+      <label>${esc(label)}</label>
+      <div class="stepper" data-key="${key}" data-step="${step}">
+        <output>${value === 0 && key === "pd" ? "None" : value}</output>
+        <div class="pair"><button type="button" data-d="-1" aria-label="Decrease ${esc(label)}">−</button><button type="button" data-d="1" aria-label="Increase ${esc(label)}">+</button></div>
+      </div>
+    </div>`;
+
+  // My Information / Edit Profile: edits update the Home screen live.
+  function openProfile() {
+    openSheet({
+      title: "Profile", right: "Done",
+      body: `
+        <div class="photo-box">
+          <div class="avatar"><img class="avatar-img" src="${document.querySelector(".avatar-img").src}" alt="Profile photo"></div>
+          <label>Change Photo<input type="file" accept="image/*" id="photo-input" hidden></label>
+        </div>
+        <div class="group">
+          ${field("", "name", "Full name", profile.name)}
+          ${field("", "id", "Student ID", profile.id)}
+          ${field("", "school", "School", profile.school)}
+        </div>
+        <div class="group-label">Rotation</div>
+        <div class="group">
+          ${field("", "today", "Today's message", profile.today)}
+          ${field("Day A lunch", "lunchA", "A", profile.lunchA, true)}
+          ${field("Day B lunch", "lunchB", "D", profile.lunchB, true)}
+        </div>
+        <div class="group-label">Now — Day A</div>
+        <div class="group">
+          ${field("", "inSession", "In Session (room - pd - day - teacher)", profile.inSession)}
+          ${field("In Session badge", "badge", "P", profile.badge, true)}
+          ${field("", "next", "Next (room - pd - day - teacher)", profile.next)}
+          ${field("Next starts at", "nextTime", "1:15 pm", profile.nextTime, true)}
+        </div>
+        <div class="group-label">Now — Day B</div>
+        <div class="group">
+          ${field("", "inSessionB", "In Session (room - pd - day - teacher)", profile.inSessionB)}
+          ${field("In Session badge", "badgeB", "P", profile.badgeB, true)}
+          ${field("", "nextB", "Next (room - pd - day - teacher)", profile.nextB)}
+          ${field("Next starts at", "nextTimeB", "1:15 pm", profile.nextTimeB, true)}
+        </div>
+        <div class="group-foot">Clear a row's text to hide it.</div>`,
+    });
+    $("sheet-body").querySelectorAll("input[data-key]").forEach(input => input.addEventListener("input", () => {
+      profile[input.dataset.key] = input.value.trim();
+      renderHeader();
+    }));
+    $("photo-input").addEventListener("change", e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const img = new Image();
+      img.onload = () => {
+        const c = document.createElement("canvas"), s = 240, r = Math.max(s / img.width, s / img.height);
+        c.width = c.height = s;
+        c.getContext("2d").drawImage(img, (s - img.width * r) / 2, (s - img.height * r) / 2, img.width * r, img.height * r);
+        profile.photo = c.toDataURL("image/jpeg", 0.85);
+        URL.revokeObjectURL(img.src);
+        renderHeader();
+      };
+      img.src = URL.createObjectURL(file);
+    });
+  }
+  $("info-btn").addEventListener("click", openProfile);
+  $("profile-header").addEventListener("click", openProfile);
+
+  // Add Class: same fields as the app's New Class form.
+  function openAddClass() {
+    const draft = { pd: 0, rot: "", name: "", teacher: "", room: "", schedule: "", status: "", credits: 1, ex: 0, unx: 0, tardy: 0 };
+    openSheet({
+      title: "New Class", left: "Cancel", right: "Save",
+      rightEnabled: () => draft.name.length > 0,
+      onRight: () => { courses.push({ ...draft }); renderAll(); },
+      body: `
+        <div class="group-label">Class</div>
+        <div class="group">
+          ${field("", "name", "Class name", "")}
+          ${field("", "teacher", "Teacher (e.g. Smith, J)", "")}
+          ${field("", "room", "Room (e.g. 03-410)", "")}
+          ${field("", "schedule", "Schedule (e.g. Mon/Wed 10:00)", "")}
+          ${field("", "status", "Status in red (e.g. In Progress)", "")}
+        </div>
+        <div class="group-label">Schedule</div>
+        <div class="group">
+          ${stepper("Period", "pd", 0)}
+          <div class="field">
+            <label for="f-rot">Rotation day</label>
+            <select id="f-rot"><option value="">None</option><option>A</option><option>B</option></select>
+          </div>
+          ${stepper("Credits", "credits", 1, 0.5)}
+        </div>
+        <div class="group-label">Attendance</div>
+        <div class="group">
+          ${stepper("Excused absences", "ex", 0)}
+          ${stepper("Unexcused absences", "unx", 0)}
+          ${stepper("Tardies", "tardy", 0)}
+        </div>`,
+    });
+    const body = $("sheet-body");
+    body.querySelectorAll("input[data-key]").forEach(input => input.addEventListener("input", () => {
+      draft[input.dataset.key] = input.value.trim();
+      $("sheet-right").disabled = !draft.name;
+    }));
+    $("f-rot").addEventListener("change", e => { draft.rot = e.target.value; });
+    body.querySelectorAll(".stepper").forEach(st => st.addEventListener("click", e => {
+      const d = Number(e.target.closest("button")?.dataset.d);
+      if (!d) return;
+      const key = st.dataset.key, max = key === "pd" ? 30 : key === "credits" ? 10 : 200;
+      draft[key] = Math.min(max, Math.max(0, draft[key] + d * Number(st.dataset.step)));
+      st.querySelector("output").textContent = key === "pd" && draft[key] === 0 ? "None" : draft[key];
+    }));
+  }
+  $("add-btn").addEventListener("click", openAddClass);
+
+  // ---- Saving: everything stays on this phone (a home-screen app has its own storage). ----
+  const KEY = "classes-v1";
+  const BLANK_PHOTO = "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#c9d3dc"/><circle cx="50" cy="38" r="18" fill="#fff"/><path d="M18 92c4-20 18-30 32-30s28 10 32 30z" fill="#fff"/></svg>');
+  const snapshot = () => JSON.stringify({ profile, courses, assignments, notes: $("notes").value });
+  function applyData(d) {
+    if (!d || typeof d !== "object") return;
+    if (d.profile) Object.assign(profile, d.profile);
+    if (Array.isArray(d.courses)) courses.splice(0, courses.length, ...d.courses);
+    if (Array.isArray(d.assignments)) assignments.splice(0, assignments.length, ...d.assignments);
+    if (typeof d.notes === "string") $("notes").value = d.notes;
+  }
+  // The owner's link ends in #z=<compressed data>; read once, when this phone has nothing saved yet.
+  async function fromLink() {
+    const m = location.hash.match(/^#z=([A-Za-z0-9_-]+)$/);
+    if (!m) return null;
+    try {
+      const bin = atob(m[1].replace(/-/g, "+").replace(/_/g, "/"));
+      const stream = new Blob([Uint8Array.from(bin, ch => ch.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
+      return JSON.parse(await new Response(stream).text());
+    } catch (e) { return null; }
+  }
+
+  // Nothing is saved until loading is done, so an empty start never replaces saved data.
+  let ready = false, saveTimer = null;
+  function queueSave() {
+    if (!ready) return;
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(() => { try { localStorage.setItem(KEY, snapshot()); } catch (e) { console.warn("Not saved", e); } }, 400);
+  }
+  $("notes").addEventListener("input", queueSave);
+  const renderAllOnly = renderAll, renderHeaderOnly = renderHeader;
+  renderAll = () => { renderAllOnly(); queueSave(); };
+  renderHeader = () => {
+    renderHeaderOnly();
+    document.querySelectorAll(".avatar-img").forEach(img => { img.src = profile.photo || BLANK_PHOTO; });
+    queueSave();
+  };
+
+  renderAll();
+  (async () => {
+    let saved = null;
+    try { saved = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) { saved = null; }
+    const link = saved ? null : await fromLink();
+    applyData(saved || link);
+    ready = true;
+    renderAll();
+  })();
+</script>
+</body>
+</html>
