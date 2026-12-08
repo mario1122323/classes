@@ -846,13 +846,20 @@
     if (typeof d.notes === "string") $("notes").value = d.notes;
   }
   // The owner's link ends in #z=<compressed data>; read once, when this phone has nothing saved yet.
+  // The link's optional &p= part is a small WebP profile photo.
+  function linkPhoto() {
+    const m = location.hash.match(/[#&]p=([A-Za-z0-9_-]+)/);
+    return m ? "data:image/webp;base64," + m[1].replace(/-/g, "+").replace(/_/g, "/") : "";
+  }
   async function fromLink() {
-    const m = location.hash.match(/^#z=([A-Za-z0-9_-]+)$/);
+    const m = location.hash.match(/^#z=([A-Za-z0-9_-]+)/);
     if (!m) return null;
     try {
       const bin = atob(m[1].replace(/-/g, "+").replace(/_/g, "/"));
       const stream = new Blob([Uint8Array.from(bin, ch => ch.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
-      return JSON.parse(await new Response(stream).text());
+      const data = JSON.parse(await new Response(stream).text());
+      if (linkPhoto()) data.profile.photo = linkPhoto();
+      return data;
     } catch (e) { return null; }
   }
 
@@ -876,6 +883,7 @@
   (async () => {
     let saved = null;
     try { saved = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) { saved = null; }
+    if (saved && saved.profile && !saved.profile.photo && linkPhoto()) saved.profile.photo = linkPhoto();
     const link = saved ? null : await fromLink();
     applyData(saved || link);
     ready = true;
