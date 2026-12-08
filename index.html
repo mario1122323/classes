@@ -759,16 +759,28 @@
     $("photo-input").addEventListener("change", e => {
       const file = e.target.files[0];
       if (!file) return;
-      const img = new Image();
-      img.onload = () => {
-        const c = document.createElement("canvas"), s = 240, r = Math.max(s / img.width, s / img.height);
-        c.width = c.height = s;
-        c.getContext("2d").drawImage(img, (s - img.width * r) / 2, (s - img.height * r) / 2, img.width * r, img.height * r);
-        profile.photo = c.toDataURL("image/jpeg", 0.85);
-        URL.revokeObjectURL(img.src);
-        renderHeader();
+      const fail = () => alert("Couldn't load that photo. Try a different one.");
+      // Read as a data URL: blob: links can fail in iPhone home-screen apps.
+      const reader = new FileReader();
+      reader.onerror = fail;
+      reader.onload = () => {
+        const img = new Image();
+        img.onerror = fail;
+        img.onload = () => {
+          try {
+            const c = document.createElement("canvas"), s = 240, r = Math.max(s / img.width, s / img.height);
+            c.width = c.height = s;
+            c.getContext("2d").drawImage(img, (s - img.width * r) / 2, (s - img.height * r) / 2, img.width * r, img.height * r);
+            profile.photo = c.toDataURL("image/jpeg", 0.85);
+          } catch (err) { return fail(); }
+          renderHeader();
+          // Save right away instead of waiting, in case the app is closed quickly.
+          clearTimeout(saveTimer);
+          try { localStorage.setItem(KEY, snapshot()); } catch (err) { alert("Photo couldn't be saved on this phone."); }
+        };
+        img.src = reader.result;
       };
-      img.src = URL.createObjectURL(file);
+      reader.readAsDataURL(file);
     });
   }
   $("info-btn").addEventListener("click", openProfile);
