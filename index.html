@@ -168,6 +168,30 @@
   .bar-row .track { flex: 1; height: 22px; }
   .bar-row .fill { height: 100%; border-radius: 4px; }
   .bar-row .bar-letter { width: 14px; font-weight: 700; }
+  /* Attendance page: sizes measured from the Focus screenshot (720px wide -> 390px). */
+  .screen.att-on { background: #fff; }
+  .att-page { position: relative; background: #fff; border-top: 1px solid #d4d4d4; padding: 0; font-family: "Lato", -apple-system, sans-serif; }
+  .att-bar { display: flex; align-items: center; padding: 41px 0 5px 10px; border-bottom: 1px solid #6b6b6b; }
+  .att-count { font-size: 12px; font-weight: 700; color: #222; }
+  .att-opts { margin-left: 10px; height: 21px; padding: 0 6px 0 4px; display: flex; align-items: center; gap: 5px;
+    border: 1px solid rgb(122,132,150); border-radius: 3px; background: #fff; color: #39424f; font: 400 12px "Lato", sans-serif; }
+  .att-opts .kebab { font-weight: 700; font-size: 13px; }
+  .att-menu { position: absolute; top: 66px; left: 66px; z-index: 5; width: 170px; background: #fff; border-radius: 8px;
+    box-shadow: 0 6px 24px rgba(0,0,0,.22); overflow: hidden; }
+  .att-menu[hidden] { display: none; }
+  .att-menu button { display: block; width: 100%; text-align: left; padding: 11px 14px; font: 400 14px "Lato", sans-serif; color: #222; background: #fff; }
+  .att-menu button + button { border-top: 0.5px solid #ddd; }
+  .att-day { display: block; width: 100%; text-align: left; background: #fff; padding: 12px 21px 12px 20px; font: inherit; }
+  .att-day + .att-day { border-top: 1px solid #6b6b6b; }
+  .att-line { display: flex; align-items: center; min-height: 36px; border-bottom: 1px dashed #dcdcdc; }
+  .att-line.per { min-height: 43px; }
+  .att-line:last-child { border-bottom: 0; }
+  .att-line .k { width: 122px; flex: none; font-size: 13px; font-weight: 700; color: #444; }
+  .att-line .v { flex: 1; min-width: 0; font-size: 13px; color: #222; }
+  .att-chip { display: flex; align-items: center; height: 32px; margin: 5px 4px 5px 0; padding-left: 6px;
+    background: #f7f7f7; border: 1px solid #dedede; border-radius: 6px; }
+  .att-chip mark { background: rgb(236,240,118); color: #222; padding: 1px 2px; }
+  .att-empty { padding: 20px; color: #777; font-size: 13px; }
   .att-row { display: flex; gap: 4px; padding: 10px 16px; color: var(--ink); font-size: 14px; font-weight: 600; }
   .att-row:nth-child(even) { background: var(--row-gray); }
   .att-row.head { font-size: 16px; font-weight: 700; }
@@ -329,7 +353,14 @@
       <div class="section" data-section="news" hidden><p class="empty">No news right now.</p></div>
       <div class="section" data-section="reports" hidden></div>
       <div class="section" data-section="tests" hidden></div>
-      <div class="section" data-section="attendance" hidden></div>
+    </div>
+    <div class="section att-page" data-section="attendance" hidden>
+      <div class="att-bar"><b class="att-count" id="att-count"></b><button class="att-opts" id="att-opts"><span class="kebab">⋮</span>Table Options</button></div>
+      <div class="att-menu" id="att-menu" hidden>
+        <button data-att="add">Add Day</button>
+        <button data-att="sort" id="att-sort"></button>
+      </div>
+      <div id="att-list"></div>
     </div>
   </div>
 
@@ -406,6 +437,9 @@
   const courses = [];
   // Assignments: [period, title, "M/D" due, possible, earned or null, quarter (Q2 if left out)].
   const assignments = [];
+  // Attendance days: date (YYYY-MM-DD), daily status, reasons, and a code per period.
+  const attendance = [{ date: "2026-12-17", daily: "Present", reasons: "parent form approved", codes: { 3: "SOE" } }];
+  let attNewest = true;
 
   // ---- Helpers ----
   const YEAR = 2026, TODAY = new Date(YEAR, 9, 29);
@@ -600,16 +634,79 @@
           </div>`).join("")}
       </div>`;
 
-    const attRow = (pd, name, ex, unx, tardy, head) => `
-      <div class="att-row${head ? " head" : ""}">
-        <div class="a-pd">${pd}</div><div class="a-name">${esc(name)}</div>
-        <div class="a-num">${ex}</div><div class="a-num">${unx}</div><div class="a-num">${tardy}</div>
-      </div>`;
-    const total = k => courses.reduce((s, c) => s + c[k], 0);
-    section("attendance").innerHTML =
-      attRow("Pd", "Course", "Ex", "Unx", "Tardy", true) +
-      sorted().map(c => attRow(c.pd ? two(c.pd) : "—", c.name, c.ex, c.unx, c.tardy, false)).join("") +
-      attRow("", "Total", total("ex"), total("unx"), total("tardy"), true);
+    renderAttendance();
+  }
+
+  // ---- Attendance page (Focus style): one block per day ----
+  const attDate = iso => { const [y, m, d] = iso.split("-").map(Number); return new Date(y, m - 1, d); };
+  const attPeriods = () => Math.max(8, ...courses.map(c => Number(c.pd) || 0));
+  function renderAttendance() {
+    const n = attendance.length;
+    $("att-count").textContent = `${n} ${n === 1 ? "Day" : "Days"}`;
+    $("att-sort").textContent = attNewest ? "Show Oldest First" : "Show Newest First";
+    const days = attendance.map((d, i) => ({ d, i })).sort((x, y) => (attNewest ? -1 : 1) * x.d.date.localeCompare(y.d.date));
+    const line = (k, v, pd) => `<div class="att-line${pd ? " per" : ""}"><div class="k">${k}</div><div class="v">${v}</div></div>`;
+    $("att-list").innerHTML = days.map(({ d, i }) => `
+      <button class="att-day" data-i="${i}">
+        ${line("Date", esc(attDate(d.date).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })))}
+        ${line("Daily", esc(d.daily || ""))}
+        ${line("Reasons", esc(d.reasons || ""))}
+        ${Array.from({ length: attPeriods() }, (_, k) => {
+          const code = (d.codes || {})[k + 1];
+          return line(two(k + 1), code ? `<div class="att-chip"><mark>${esc(code)}</mark></div>` : "", true);
+        }).join("")}
+      </button>`).join("") || `<div class="att-empty">No attendance yet. Tap Table Options to add a day.</div>`;
+  }
+  $("att-opts").addEventListener("click", e => { e.stopPropagation(); $("att-menu").hidden = !$("att-menu").hidden; });
+  document.addEventListener("click", e => { if (!e.target.closest("#att-menu")) $("att-menu").hidden = true; });
+  $("att-menu").addEventListener("click", e => {
+    const what = e.target.closest("button")?.dataset.att;
+    $("att-menu").hidden = true;
+    if (what === "sort") { attNewest = !attNewest; renderAll(); }
+    if (what === "add") {
+      const t = new Date(), iso = `${t.getFullYear()}-${two(t.getMonth() + 1)}-${two(t.getDate())}`;
+      openAttDay(null, { date: iso, daily: "Present", reasons: "", codes: {} });
+    }
+  });
+  $("att-list").addEventListener("click", e => {
+    const b = e.target.closest(".att-day");
+    if (b) openAttDay(Number(b.dataset.i), attendance[Number(b.dataset.i)]);
+  });
+  function openAttDay(i, day) {
+    const draft = { ...day, codes: { ...(day.codes || {}) } };
+    openSheet({
+      title: i == null ? "Add Day" : "Edit Day", left: "Cancel", right: "Save",
+      body: `
+        <div class="group">
+          <div class="field"><label for="f-adate">Date</label><input id="f-adate" type="date" class="right" value="${esc(draft.date)}"></div>
+          <div class="field"><label for="f-adaily">Daily</label><select id="f-adaily">${["Present", "Absent", "Tardy", "Early Dismissal"].map(o => `<option${o === draft.daily ? " selected" : ""}>${o}</option>`).join("")}</select></div>
+          <div class="field"><input id="f-areasons" placeholder="Reasons (e.g. parent form approved)" value="${esc(draft.reasons || "")}"></div>
+        </div>
+        <div class="group-label">Periods</div>
+        <div class="group">
+          ${Array.from({ length: attPeriods() }, (_, k) => `
+            <div class="field"><label for="f-ap${k + 1}">${two(k + 1)}</label>
+              <input id="f-ap${k + 1}" data-pd="${k + 1}" class="right" list="att-codes" placeholder="Code (e.g. SOE)" value="${esc(draft.codes[k + 1] || "")}" autocapitalize="characters"></div>`).join("")}
+        </div>
+        <datalist id="att-codes"><option value="SOE"><option value="TDY"><option value="EXC"><option value="UNX"><option value="ABS"></datalist>
+        <div class="group-foot">Leave a period blank if nothing happened.</div>
+        ${i == null ? "" : `<div class="group" style="margin-top:24px"><div class="field"><button type="button" id="att-del" style="color:#d70015; font-size:17px; width:100%">Delete Day</button></div></div>`}`,
+      onRight: () => {
+        draft.date = $("f-adate").value || draft.date;
+        draft.daily = $("f-adaily").value;
+        draft.reasons = $("f-areasons").value.trim();
+        $("sheet-body").querySelectorAll("input[data-pd]").forEach(inp => {
+          const v = inp.value.trim().toUpperCase();
+          if (v) draft.codes[inp.dataset.pd] = v; else delete draft.codes[inp.dataset.pd];
+        });
+        if (i == null) attendance.push(draft); else attendance[i] = draft;
+        renderAll();
+      },
+    });
+    $("att-del")?.addEventListener("click", () => {
+      if (!confirm("Delete this day?")) return;
+      attendance.splice(i, 1); closeSheet(); renderAll();
+    });
   }
 
   // ---- Planner tab: unfinished work grouped by day ----
@@ -659,6 +756,9 @@
   document.querySelectorAll(".pill").forEach(pill => pill.addEventListener("click", () => {
     document.querySelectorAll(".pill").forEach(p => p.classList.toggle("on", p === pill));
     document.querySelectorAll(".section").forEach(s => { s.hidden = s.dataset.section !== pill.dataset.section; });
+    const att = pill.dataset.section === "attendance";
+    document.querySelector(".card.panel").hidden = att;
+    document.querySelector('.screen[data-screen="home"]').classList.toggle("att-on", att);
     showEditButton();
   }));
 
@@ -837,13 +937,14 @@
   // ---- Saving: everything stays on this phone (a home-screen app has its own storage). ----
   const KEY = "classes-v1";
   const BLANK_PHOTO = "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#c9d3dc"/><circle cx="50" cy="38" r="18" fill="#fff"/><path d="M18 92c4-20 18-30 32-30s28 10 32 30z" fill="#fff"/></svg>');
-  const snapshot = () => JSON.stringify({ profile, courses, assignments, notes: $("notes").value });
+  const snapshot = () => JSON.stringify({ profile, courses, assignments, notes: $("notes").value, attendance });
   function applyData(d) {
     if (!d || typeof d !== "object") return;
     if (d.profile) Object.assign(profile, d.profile);
     if (Array.isArray(d.courses)) courses.splice(0, courses.length, ...d.courses);
     if (Array.isArray(d.assignments)) assignments.splice(0, assignments.length, ...d.assignments);
     if (typeof d.notes === "string") $("notes").value = d.notes;
+    if (Array.isArray(d.attendance)) attendance.splice(0, attendance.length, ...d.attendance);
   }
   // The owner's link ends in #z=<compressed data>; read once, when this phone has nothing saved yet.
   // The link's optional &p= part is a small WebP profile photo.
