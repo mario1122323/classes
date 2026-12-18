@@ -980,6 +980,19 @@
     queueSave();
   };
 
+  // ---- Auto-update: GitHub lets phones keep an old copy for 10 minutes, so check for a newer one. ----
+  const BUILD = "2026-12-18b";
+  (async () => {
+    try {
+      const fresh = await (await fetch(location.pathname, { cache: "reload" })).text();
+      const m = fresh.match(/const BUILD = "([^"]+)"/);
+      if (m && m[1] !== BUILD && sessionStorage.getItem("updated-to") !== m[1]) {
+        sessionStorage.setItem("updated-to", m[1]);
+        location.reload();
+      }
+    } catch (e) { /* offline: keep this copy */ }
+  })();
+
   renderAll();
   (async () => {
     let saved = null;
