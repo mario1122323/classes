@@ -639,7 +639,7 @@
 
   // ---- Attendance page (Focus style): one block per day ----
   const attDate = iso => { const [y, m, d] = iso.split("-").map(Number); return new Date(y, m - 1, d); };
-  const attPeriods = () => Math.max(8, ...courses.map(c => Number(c.pd) || 0));
+  const attPeriods = () => 8;
   function renderAttendance() {
     const n = attendance.length;
     $("att-count").textContent = `${n} ${n === 1 ? "Day" : "Days"}`;
@@ -981,7 +981,7 @@
   };
 
   // ---- Auto-update: GitHub lets phones keep an old copy for 10 minutes, so check for a newer one. ----
-  const BUILD = "2026-12-18b";
+  const BUILD = "2026-12-18c";
   (async () => {
     try {
       const fresh = await (await fetch(location.pathname, { cache: "reload" })).text();
